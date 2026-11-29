@@ -103,7 +103,12 @@
       "permanent": true
     },
     {
-      "source": "/pre/:path*",
+      "source": "/pre",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/pre/(.*)",
       "destination": "/events/",
       "permanent": true
     }
