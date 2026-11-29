@@ -22,7 +22,7 @@ export default async function ContentPage({ params }: Props) {
   const page = getPage((await params).slug);
   if (!page) notFound();
   return (
-    <article>
+    <article className={`page-${page.slug.join("-")}`}>
       <h1 className="page-title">{page.title}</h1>
       <Prose html={page.html} />
     </article>

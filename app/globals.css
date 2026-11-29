@@ -246,3 +246,59 @@ img { max-width: 100%; height: auto; }
   .h-join-photo { max-width: 240px; margin: 0 auto; }
   .h-posts { grid-template-columns: 1fr; }
 }
+
+/* Resume page (/resume/): content/pages/resume.html stays plain HTML; these rules add the design.
+   Sections are styled by order: Profile, Experience, Education, Other. */
+.page-resume .prose { max-width: 760px; }
+.page-resume .prose h2 {
+  font-size: 15px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);
+  margin: 44px 0 18px; display: flex; align-items: center; gap: 12px;
+}
+.page-resume .prose h2::before { content: ""; width: 28px; height: 4px; border-radius: 2px; background: var(--gold); flex: none; }
+.page-resume .prose h2::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+.page-resume .prose h2:nth-of-type(2)::before { background: var(--teal); }
+.page-resume .prose h2:nth-of-type(3)::before { background: var(--pink); }
+.page-resume .prose h2:nth-of-type(4)::before { background: var(--lime); }
+.page-resume .prose h2:first-child { margin-top: 8px; }
+
+/* Profile: highlighted box */
+.page-resume .prose h2:first-of-type + p {
+  background: var(--soft); border-left: 4px solid var(--gold); border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 18px 22px; margin: 0; font-size: 19px;
+}
+
+/* Experience: timeline (each job is an h3, then a title/date line, then a list) */
+.page-resume .prose h3,
+.page-resume .prose h3 + p,
+.page-resume .prose h3 + p + ul { margin: 0; padding-left: 28px; border-left: 2px solid var(--line); }
+.page-resume .prose h3 { position: relative; font-size: 20px; padding-top: 4px; }
+.page-resume .prose h3:not(:first-of-type) { padding-top: 26px; }
+.page-resume .prose h3:not(:first-of-type)::before { top: 32px; }
+.page-resume .prose h3::before {
+  content: ""; position: absolute; left: -8px; top: 10px; width: 14px; height: 14px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--teal);
+}
+.page-resume .prose h3 a { color: inherit; text-decoration-color: var(--teal); }
+.page-resume .prose h3 + p { color: var(--muted); font-weight: 600; font-size: 16px; padding-bottom: 6px; }
+.page-resume .prose h3 + p + ul { padding: 0 0 4px 50px; font-size: 17px; display: flow-root; }
+.page-resume .prose h3 + p + ul li { margin: 4px 0; }
+.page-resume .prose h3 + p + ul li::marker { color: var(--teal); }
+
+/* Education: compact list */
+.page-resume .prose h2:nth-of-type(3) + ul { font-size: 17px; padding-left: 20px; }
+.page-resume .prose h2:nth-of-type(3) + ul li { margin: 4px 0; }
+.page-resume .prose h2:nth-of-type(3) + ul li::marker { color: var(--pink); }
+
+/* Other: tags */
+.page-resume .prose h2:nth-of-type(4) + ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.page-resume .prose h2:nth-of-type(4) + ul li {
+  border: 2px solid var(--lime); border-radius: 999px; padding: 4px 16px; font-size: 16px; margin: 0;
+}
+
+/* Download link at the end: button */
+.page-resume .prose > p:last-child { margin-top: 40px; }
+.page-resume .prose > p:last-child a {
+  display: inline-block; background: var(--gold-dark); color: #fff; text-decoration: none; font-weight: 600;
+  font-size: 16px; padding: 10px 22px; border-radius: 999px;
+}
+.page-resume .prose > p:last-child a:hover { filter: brightness(0.92); color: #fff; }
