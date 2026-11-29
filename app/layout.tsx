@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   // Keep search engines from listing the site. To allow it, delete this line and the
   // X-Robots-Tag header in vercel.json.
   robots: { index: false, follow: false },
+  // Lets feed readers find the blog's RSS feed from any page.
+  alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: "Unny Nambudiripad · Blog" }] } },
 };
 
 // The small menu Unny asked for. Shown in the header and the footer.

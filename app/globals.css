@@ -56,6 +56,7 @@ img { max-width: 100%; height: auto; }
 
 /* Headings */
 .page-title { font-size: 38px; line-height: 1.2; margin: 0 0 20px; }
+.feed-link { margin: -8px 0 20px; font-size: 15px; color: var(--muted); }
 .section-title { font-size: 24px; margin: 40px 0 16px; }
 .lede { font-size: 20px; color: var(--muted); margin-top: 0; }
 .muted { color: var(--muted); }
