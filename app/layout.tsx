@@ -16,11 +16,11 @@ export const metadata: Metadata = {
 };
 
 // The small menu Unny asked for. Shown in the header and the footer.
+// Blog is footer-only (Unny asked to take it out of the header).
 const menu = [
   { href: "/contact/", label: "Contact me" },
   { href: "/mailing-list/", label: "Mailing list" },
   { href: "/events/", label: "Events" },
-  { href: "/blog/", label: "Blog" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -53,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   {m.label}
                 </Link>
               ))}
+              <Link href="/blog/">Blog</Link>
               <Link href="/resources/">Resources</Link>
               <Link href="/resume/">Resume</Link>
             </nav>
