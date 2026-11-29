@@ -1,11 +1,10 @@
-// The blog's RSS feed, at https://unnyverse.org/feed.xml.
+// The blog's RSS feed, at /feed.xml on the live site.
 // Built once at build time into a plain file, like the rest of the site.
 // Feed readers (Feedly, Inoreader, etc.) and email tools can follow it to get new posts.
 import { getAllPosts } from "@/lib/content";
+import { SITE_URL as SITE } from "@/lib/site";
 
 export const dynamic = "force-static";
-
-const SITE = "https://unnyverse.org";
 
 function escapeXml(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

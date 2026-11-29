@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import { Open_Sans } from "next/font/google";
+import { Baloo_2, Open_Sans } from "next/font/google";
 import Link from "next/link";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const openSans = Open_Sans({ subsets: ["latin"], variable: "--font-sans" });
+// Rounded, friendly headline font (made by Ek Type, an Indian type studio). Used on the home page.
+const baloo = Baloo_2({ subsets: ["latin"], weight: ["600", "800"], variable: "--font-display" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://unnyverse.org"),
+  metadataBase: new URL(SITE_URL),
   title: { default: "Unny Nambudiripad", template: "%s · Unny Nambudiripad" },
   description:
     "Unny Nambudiripad collaborates to create a more compassionate and just world — for animals, peace, workers and more.",
@@ -27,7 +30,7 @@ const menu = [
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={openSans.variable}>
+    <html lang="en" className={`${openSans.variable} ${baloo.variable}`}>
       <body>
         <header className="site-header">
           <div className="wrap header-inner">
