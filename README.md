@@ -1,6 +1,25 @@
 # unnyverse.org
 
 Unny Nambudiripad's personal website. Built with Next.js as a fully static site and hosted on Render.
+Every push to `main` publishes the site.
+
+## Unny: getting started
+
+You only need to do this once on each computer.
+
+1. Accept the GitHub invitation Trent sent to your email (create a free GitHub account first if you need one).
+2. Install the **Claude** desktop app from https://claude.ai/download and sign in.
+3. Open the **Code** tab and choose a folder to work in (for example, your Documents folder).
+4. Type: **Install Git and the GitHub CLI if I don't have them, sign me in to GitHub, and download
+   https://github.com/satrent/unnyverse into this folder.**
+5. When that's done, start a new session in the new **unnyverse** folder and type: **set me up**
+
+Claude will install the rest, show you the website running on your computer, and walk you through previewing
+and publishing a change.
+After that, always open Claude in the `unnyverse` folder and just ask for what you want, e.g.
+"Add a blog post about my triathlon" or "Add an event on December 19". Say "publish it" when it looks right.
+
+## Developers
 
 ```bash
 npm install
@@ -10,3 +29,4 @@ npm run build    # static site written to out/
 
 Content lives in `content/` (blog posts, pages, events) and `public/` (images, files).
 See `CLAUDE.md` for how the site is organized and how to make changes.
+Skills in `.claude/skills/`: `setup`, `add-blog-post`, `add-event`.

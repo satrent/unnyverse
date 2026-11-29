@@ -34,6 +34,22 @@ files, and most changes should only touch `content/` and `public/`.
   Link to it from the footer (`app/layout.tsx`) or another page if people need to find it.
 - Edit text: edit the matching file in `content/`.
 
+## Working with Unny
+
+Unny maintains the site himself with Claude Code and is not a developer.
+
+- Talk in plain language. Describe changes by what he'll see on the site, not by file or code.
+- At the start of a session, run `git pull` so you have changes Trent or another computer made.
+  If tools are missing or something won't run, use the `setup` skill.
+- Show changes in the preview (`npm run dev`, http://localhost:3000) before publishing.
+- "Publish" (or "make it live", "push it") means: `npm run build` and `npm run lint` pass, then commit with a
+  short, plain message and `git push` to `main`. Render puts it live a few minutes later. Don't publish without
+  him asking, and tell him when it's done.
+- If a push is rejected because GitHub has newer changes, `git pull --rebase` and push again. If that conflicts or
+  anything else looks risky, stop and suggest he ask Trent.
+- Don't change the site's code (`app/`, `lib/`, `components/`, config) for content requests. If he asks for a new
+  feature or design change, it's fine to do it, but explain what you're changing and keep it small.
+
 ## Rules
 
 - Content HTML is plain: no `class`/`style` attributes, every `img` has meaningful `alt` text.
