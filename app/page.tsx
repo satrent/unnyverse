@@ -1,69 +1,35 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import { getPage } from "@/lib/content";
+import Prose from "@/components/Prose";
 
 export default function Home() {
+  // The home page body comes from content/pages/about.html, so editing that
+  // one file updates both the home page and /about.
+  const about = getPage(["about"])!;
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
+    <>
+      <section className="hero">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="hero-photo" src="/images/site/unny.jpg" alt="Unny Nambudiripad" width={260} height={260} />
+        <div>
+          <h1 className="hero-title">
+            Hello,
+            <span>My name is Unny</span>
           </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="hero-lede">
+            I enjoy collaborating to create a more compassionate and just world. I try to amplify efforts to help
+            animals, promote world peace, empower low income workers and much more.
+          </p>
+          <p className="hero-links">
+            <Link className="pill pill-pink" href="/contact/">Contact me</Link>
+            <Link className="pill pill-teal" href="/mailing-list/">Mailing list</Link>
+            <Link className="pill pill-lime" href="/kidney/">My kidney donation</Link>
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      <Prose html={about.html} />
+    </>
   );
 }

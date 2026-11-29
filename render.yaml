@@ -1,0 +1,42 @@
+# Render "Blueprint": tells Render how to build and host the site.
+# The site is fully static (Next.js `output: "export"`), so it runs as a free Static Site.
+services:
+  - type: web
+    name: unnyverse
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./out
+    pullRequestPreviewsEnabled: false
+    routes:
+      # Old Squarespace blog addresses that were renamed to friendlier ones
+      - type: redirect
+        source: /blog/blog-kidney1
+        destination: /blog/i-am-donating/
+      - type: redirect
+        source: /blog/cw5iktdyq9dez5cer8hnu093nzaew2
+        destination: /blog/questions-for-unny-about-kidney-donation/
+      - type: redirect
+        source: /blog/guest-post-from-friends-ztzay
+        destination: /blog/surgery-update-1/
+      - type: redirect
+        source: /blog/guest-post-from-friends-ztzay-mwhy3
+        destination: /blog/surgery-update-2/
+      - type: redirect
+        source: /blog/i-signed-up-for-this-1-3-2023
+        destination: /blog/i-signed-up-for-this/
+      # Other old Squarespace pages
+      - type: redirect
+        source: /home
+        destination: /
+      - type: redirect
+        source: /pre/*
+        destination: /events/
+      - type: redirect
+        source: /events/triathlon-2026
+        destination: /events/
+      - type: redirect
+        source: /events/post-triathlon-vegan-potluck
+        destination: /events/
+      - type: redirect
+        source: /events/post-celebration
+        destination: /events/
