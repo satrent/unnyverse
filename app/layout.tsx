@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Unny Nambudiripad collaborates to create a more compassionate and just world — for animals, peace, workers and more.",
   // Keep search engines from listing the site. To allow it, delete this line and the
-  // X-Robots-Tag header in render.yaml.
+  // X-Robots-Tag header in vercel.json.
   robots: { index: false, follow: false },
 };
 

@@ -8,8 +8,14 @@ files, and most changes should only touch `content/` and `public/`.
 ## How it's built
 
 - Next.js (App Router) with `output: "export"`: `npm run build` writes a plain static site to `out/`.
-  Render hosts `out/` as a Static Site (see `render.yaml`), redeploying on every push to `main`.
+- Hosted on **Vercel**, connected to the GitHub repo `satrent/unnyverse`. Every push to `main` builds and
+  publishes the live site, usually within a minute or two. Pushes to any other branch get a separate preview
+  address and don't touch the live site.
+- `vercel.json` holds the hosting settings that Next.js's static export can't: redirects from old addresses and
+  the `X-Robots-Tag` header. Don't add `redirects`/`headers` to `next.config.ts`; static export ignores them.
 - No database, no CMS, no server code. Everything is read from files at build time by `lib/content.ts`.
+- Search engines are told not to index the site: the `robots` setting in `app/layout.tsx` and the `X-Robots-Tag`
+  header in `vercel.json`. Remove both together when Trent and Unny decide the site should be found in search.
 
 ## Where things are
 
@@ -24,7 +30,7 @@ files, and most changes should only touch `content/` and `public/`.
 | Menu (header + footer) | `app/layout.tsx` |
 | Images and files | `public/images/...`, `public/files/...` |
 | Look and feel | `app/globals.css` |
-| Old-URL redirects | `render.yaml` (`routes`) |
+| Old-URL redirects, response headers | `vercel.json` (`redirects`, `headers`) |
 
 ## Common tasks
 
@@ -43,7 +49,7 @@ Unny maintains the site himself with Claude Code and is not a developer.
   If tools are missing or something won't run, use the `setup` skill.
 - Show changes in the preview (`npm run dev`, http://localhost:3000) before publishing.
 - "Publish" (or "make it live", "push it") means: `npm run build` and `npm run lint` pass, then commit with a
-  short, plain message and `git push` to `main`. Render puts it live a few minutes later. Don't publish without
+  short, plain message and `git push` to `main`. Vercel puts it live a minute or two later. Don't publish without
   him asking, and tell him when it's done.
 - If a push is rejected because GitHub has newer changes, `git pull --rebase` and push again. If that conflicts or
   anything else looks risky, stop and suggest he ask Trent.

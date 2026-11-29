@@ -64,4 +64,4 @@ Blog posts live in `content/posts/`, one HTML file per post. The file name is th
    `http://localhost:3000/blog/<slug>/` to look at the post, and `/blog/` to see it at the top of the list.
 
 6. **Publish.** Show Unny the post, and once he's happy, commit with a message like `Add blog post: <title>` and push.
-   Render rebuilds and publishes the site automatically a few minutes after the push.
+   Vercel rebuilds and publishes the site automatically a minute or two after the push.

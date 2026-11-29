@@ -1,0 +1,111 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/blog/blog-kidney1",
+      "destination": "/blog/i-am-donating/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/blog-kidney1/",
+      "destination": "/blog/i-am-donating/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cw5iktdyq9dez5cer8hnu093nzaew2",
+      "destination": "/blog/questions-for-unny-about-kidney-donation/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cw5iktdyq9dez5cer8hnu093nzaew2/",
+      "destination": "/blog/questions-for-unny-about-kidney-donation/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/guest-post-from-friends-ztzay",
+      "destination": "/blog/surgery-update-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/guest-post-from-friends-ztzay/",
+      "destination": "/blog/surgery-update-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/guest-post-from-friends-ztzay-mwhy3",
+      "destination": "/blog/surgery-update-2/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/guest-post-from-friends-ztzay-mwhy3/",
+      "destination": "/blog/surgery-update-2/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/i-signed-up-for-this-1-3-2023",
+      "destination": "/blog/i-signed-up-for-this/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/i-signed-up-for-this-1-3-2023/",
+      "destination": "/blog/i-signed-up-for-this/",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/events/triathlon-2026",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/events/triathlon-2026/",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/events/post-triathlon-vegan-potluck",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/events/post-triathlon-vegan-potluck/",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/events/post-celebration",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/events/post-celebration/",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/pre/:path*",
+      "destination": "/events/",
+      "permanent": true
+    }
+  ]
+}

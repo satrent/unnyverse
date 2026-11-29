@@ -1,7 +1,7 @@
 # unnyverse.org
 
-Unny Nambudiripad's personal website. Built with Next.js as a fully static site and hosted on Render.
-Every push to `main` publishes the site.
+Unny Nambudiripad's personal website. Built with Next.js as a fully static site and hosted on Vercel.
+Every push to `main` publishes the live site; pushes to other branches get their own Vercel preview address.
 
 ## Unny: getting started
 
@@ -28,5 +28,6 @@ npm run build    # static site written to out/
 ```
 
 Content lives in `content/` (blog posts, pages, events) and `public/` (images, files).
+Hosting settings (redirects from old addresses, the no-index header) are in `vercel.json`.
 See `CLAUDE.md` for how the site is organized and how to make changes.
 Skills in `.claude/skills/`: `setup`, `add-blog-post`, `add-event`.
