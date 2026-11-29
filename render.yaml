@@ -7,6 +7,11 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: ./out
     pullRequestPreviewsEnabled: false
+    headers:
+      # Keep search engines from listing the site (see also `robots` in app/layout.tsx)
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
     routes:
       # Old Squarespace blog addresses that were renamed to friendlier ones
       - type: redirect

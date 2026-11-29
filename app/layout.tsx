@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: { default: "Unny Nambudiripad", template: "%s · Unny Nambudiripad" },
   description:
     "Unny Nambudiripad collaborates to create a more compassionate and just world — for animals, peace, workers and more.",
+  // Keep search engines from listing the site. To allow it, delete this line and the
+  // X-Robots-Tag header in render.yaml.
+  robots: { index: false, follow: false },
 };
 
 // The small menu Unny asked for. Shown in the header and the footer.
