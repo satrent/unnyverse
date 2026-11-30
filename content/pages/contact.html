@@ -4,16 +4,25 @@ description: "How to reach Unny Nambudiripad."
 originalUrl: "https://unnypn.org/contact/"
 ---
 
-<p>I like to connect! Sending me an email is a good way to reach me, and showing up to one of my <a href="/events/">events</a> (or an event I’ll be at) is even better.</p>
+<p>I like to connect! Send me a message with the form below.</p>
 
-<p class="big-link"><a href="mailto:unnypn@gmail.com">unnypn@gmail.com</a></p>
+<!-- Messages are delivered to Unny's email by FormSubmit (formsubmit.co), since this site has no server of its own. -->
+<form class="signup" action="https://formsubmit.co/gravity@unnyverse.org" method="post">
+  <label>Your name (required)
+    <input type="text" name="name" required autocomplete="name">
+  </label>
+  <label>Your email (required)
+    <input type="email" name="email" required autocomplete="email">
+  </label>
+  <label>Message (required)
+    <textarea name="message" rows="6" required></textarea>
+  </label>
+  <input type="hidden" name="_subject" value="New message from unnyverse.org">
+  <input type="hidden" name="_next" value="https://unnyverse.org/contact/thanks/">
+  <input type="hidden" name="_template" value="box">
+  <!-- Bot trap: real people never see or fill this in. -->
+  <div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" value=""></div>
+  <button type="submit">Send message</button>
+</form>
 
-<ul>
-<li><a href="https://www.facebook.com/unnypn">Facebook</a></li>
-<li><a href="https://www.instagram.com/unnypn/">Instagram</a></li>
-<li><a href="https://www.linkedin.com/in/unnyn/">LinkedIn</a></li>
-<li><a href="/schedule-phone-call/">Schedule a phone call</a></li>
-<li><a href="/pronunciation/">How to pronounce my name</a></li>
-</ul>
-
-<img src="/images/pages/contact/unny-at-caa-banquet-2018.jpg" alt="Unny at the Compassionate Action for Animals banquet, 2018" loading="lazy">
+<p>Showing up to one of my <a href="/events/">events</a> (or an event I’ll be at) is another great way to connect.</p>
