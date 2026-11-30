@@ -289,11 +289,10 @@ img { max-width: 100%; height: auto; }
 .page-resume .prose h2:nth-of-type(3) + ul li { margin: 4px 0; }
 .page-resume .prose h2:nth-of-type(3) + ul li::marker { color: var(--pink); }
 
-/* Other: tags */
-.page-resume .prose h2:nth-of-type(4) + ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.page-resume .prose h2:nth-of-type(4) + ul li {
-  border: 2px solid var(--lime); border-radius: 999px; padding: 4px 16px; font-size: 16px; margin: 0;
-}
+/* Other: bullet list */
+.page-resume .prose h2:nth-of-type(4) + ul { font-size: 17px; padding-left: 20px; }
+.page-resume .prose h2:nth-of-type(4) + ul li { margin: 4px 0; }
+.page-resume .prose h2:nth-of-type(4) + ul li::marker { color: var(--lime); }
 
 /* Download link at the end: button */
 .page-resume .prose > p:last-child { margin-top: 40px; }
