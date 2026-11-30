@@ -45,6 +45,8 @@ const themes = [
       "Triathlons, running and long bike rides keep me grounded and happy. In 2023 I donated a kidney to a stranger, and I'm still racing and still high-fiving everyone at the finish line.",
     photo: `${IMG}/triathlon-high-fives/whatsapp-image-2019-08-31-at-10.19.36-am.jpeg`,
     alt: "Unny and a friend in red shirts, wearing finisher medals after a triathlon",
+    // Tall photo: keep the faces (upper part) in the frame.
+    focus: "center 22%",
     link: { href: "/kidney/", label: "My kidney donation" },
   },
 ];
@@ -129,7 +131,7 @@ export default function Home() {
           {themes.map((t) => (
             <li key={t.title} className={`h-theme h-${t.color}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={t.photo} alt={t.alt} loading="lazy" />
+              <img src={t.photo} alt={t.alt} loading="lazy" style={t.focus ? { objectPosition: t.focus } : undefined} />
               <div>
                 <p className="h-kicker">{t.kicker}</p>
                 <h3>{t.title}</h3>
