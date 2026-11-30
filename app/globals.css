@@ -112,6 +112,9 @@ img { max-width: 100%; height: auto; }
 .event-date span { display: block; text-transform: uppercase; font-size: 13px; font-weight: 600; }
 .event-date strong { font-size: 28px; }
 .events.past .event-date { background: #c9c9c4; }
+.event.attending .event-date { background: var(--teal); }
+.events.past .event.attending .event-date { background: #c9c9c4; }
+.event-label { margin: 0 0 4px; color: #1f7f82; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
 .event-when, .event-where { margin: 4px 0; color: var(--muted); font-size: 16px; }
 
 @media (max-width: 700px) {

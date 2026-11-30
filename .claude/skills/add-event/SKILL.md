@@ -28,6 +28,11 @@ and older ones under "Past events", automatically.
    - Times are Minneapolis local time, written `YYYY-MM-DDTHH:MM` (24-hour).
    - `end`, `location`, and `mapUrl` are optional. `html` uses the same simple HTML as blog posts.
    - Keep the file valid JSON: double quotes, commas between entries, and escape quotes inside `html` as `\"`.
+   - **Events Unny is attending but not hosting**: add `"hostedBy": "Organization name"`. The page then shows
+     "I'm attending · hosted by …" above the title and a teal date badge instead of pink. Write the
+     description in Unny's voice as a guest ("I'm going to…"), not as the organizer.
+   - `url` (optional): link to the event's own page. It shows as "Event details and tickets" (attending) or
+     "More details" (hosting) under the description.
 3. Run `npm run build` (must pass), preview `http://localhost:3000/events/`, then commit and push.
 
 "Upcoming" vs "Past" is worked out when the site is built, so an event moves to "Past" at the next publish

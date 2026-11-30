@@ -14,12 +14,13 @@ function when(e: SiteEvent) {
 function EventCard({ e }: { e: SiteEvent }) {
   const start = new Date(e.start);
   return (
-    <li className="event" id={e.slug}>
+    <li className={e.hostedBy ? "event attending" : "event"} id={e.slug}>
       <div className="event-date" aria-hidden="true">
         <span>{start.toLocaleDateString("en-US", { month: "short" })}</span>
         <strong>{start.getDate()}</strong>
       </div>
       <div>
+        {e.hostedBy && <p className="event-label">I&rsquo;m attending · hosted by {e.hostedBy}</p>}
         <h2>{e.title}</h2>
         <p className="event-when">{when(e)}</p>
         {e.location && (
@@ -33,6 +34,11 @@ function EventCard({ e }: { e: SiteEvent }) {
           </p>
         )}
         <div className="prose" dangerouslySetInnerHTML={{ __html: e.html }} />
+        {e.url && (
+          <p>
+            <a href={e.url}>{e.hostedBy ? "Event details and tickets" : "More details"}</a>
+          </p>
+        )}
       </div>
     </li>
   );
@@ -49,7 +55,8 @@ export default function EventsPage() {
     <>
       <h1 className="page-title">Events</h1>
       <p className="lede">
-        I like to connect! Showing up to one of my events is a great way to do that.
+        I like to connect! Showing up to one of my events is a great way to do that. I&rsquo;ve also listed events
+        other people are hosting that I&rsquo;m going to, marked &ldquo;I&rsquo;m attending.&rdquo; Come say hi!
       </p>
       <h2 className="section-title">Upcoming</h2>
       {upcoming.length ? (

@@ -32,6 +32,10 @@ export type SiteEvent = {
   end?: string;
   location?: string;
   mapUrl?: string;
+  /** Set for events Unny is attending but not hosting: who is putting it on. */
+  hostedBy?: string;
+  /** Link to the event's own page (tickets, RSVP, details). */
+  url?: string;
   html: string;
 };
 
